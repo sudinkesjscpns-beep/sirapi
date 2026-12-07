@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -49,19 +49,16 @@ h2:before{content:"";width:12px;height:12px;border-radius:3px;background:var(--c
 .name{font-weight:600;line-height:1.3;padding-right:26px}
 .tag{display:inline-block;margin-top:6px;padding:1px 8px;border-radius:4px;background:var(--soft);color:var(--accent);font-size:12px;font-weight:600}
 .desc{display:none;color:var(--muted);font-size:14px;margin-top:2px}
-.star{position:absolute;right:10px;bottom:10px;width:34px;height:34px;border:0;background:none;font-size:20px;color:var(--muted);border-radius:50%;line-height:1}
-.star:hover{background:var(--soft)}.star[aria-pressed="true"]{color:var(--c1)}
-.star.pop{animation:pop .3s}@keyframes pop{50%{transform:scale(1.5)}}
-.list .grid{grid-template-columns:1fr;gap:8px}.list .paper{display:none}.list .open{padding:14px 56px 14px 18px}.list .desc{display:block}.list .tile:hover{transform:translateX(4px)}.list .star{bottom:auto;top:12px}
+.list .grid{grid-template-columns:1fr;gap:8px}.list .paper{display:none}.list .open{padding:14px 18px}.list .desc{display:block}.list .tile:hover{transform:translateX(4px)}
 .c0{--cc:var(--c0)}.c1{--cc:var(--c1)}.c2{--cc:var(--c2)}.c3{--cc:var(--c3)}
 .empty{padding:50px 0;text-align:center;color:var(--muted)}
 footer{padding:30px 0 56px;color:var(--muted);font-size:14px}
 .ov{position:fixed;inset:0;background:rgba(5,20,17,.55);opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
 .ov.on{opacity:1;pointer-events:auto}
-.dr{position:fixed;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--surface);z-index:21;transform:translateX(105%);transition:transform .28s cubic-bezier(.2,.8,.2,1);padding:calc(22px + env(safe-area-inset-top,0px)) 22px calc(22px + env(safe-area-inset-bottom,0px));overflow:auto;border-left:5px solid var(--cc,var(--c0))}
+.dr{position:fixed;top:0;right:0;bottom:0;width:min(560px,100%);background:var(--surface);z-index:21;transform:translateX(105%);transition:transform .28s cubic-bezier(.2,.8,.2,1);padding:calc(22px + env(safe-area-inset-top,0px)) 22px calc(22px + env(safe-area-inset-bottom,0px));overflow:auto;border-left:5px solid var(--cc,var(--c0))}
 .dr.on{transform:none}
 .dr .x{position:absolute;right:14px;top:calc(12px + env(safe-area-inset-top,0px));width:38px;height:38px;border:0;background:var(--soft);border-radius:50%;font-size:20px}
-.big{height:150px;margin:34px 0 18px;border-radius:8px 30px 8px 8px;background:var(--soft);border-top:6px solid var(--cc);padding:18px}
+.big{position:relative;height:340px;margin:34px 0 14px;border-radius:8px;background:var(--soft);border-top:6px solid var(--cc);overflow:hidden;display:grid;place-items:center;color:var(--muted);font-size:14px}.big iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
 .big i{display:block;height:6px;border-radius:3px;background:var(--line);margin-bottom:11px}.big i:nth-child(2){width:75%}.big i:nth-child(4){width:55%}
 .dr h3{font:700 24px/1.15 "Bricolage Grotesque",sans-serif;margin:0 0 8px}.dr p{color:var(--muted);margin:0 0 6px}
 .btns{display:flex;flex-direction:column;gap:10px;margin-top:20px}
@@ -69,7 +66,7 @@ footer{padding:30px 0 56px;color:var(--muted);font-size:14px}
 .btn.p{background:var(--accent);color:var(--on)}.btn:hover{filter:brightness(1.1)}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:30}
 .toast.on{opacity:1;transform:translate(-50%,0)}
-@media (max-width:720px){.hero .wrap{grid-template-columns:1fr}.stack{height:200px}.dr{top:auto;width:100%;max-height:86%;border-left:0;border-top:5px solid var(--cc,var(--c0));border-radius:18px 18px 0 0;transform:translateY(105%)}}
+@media (max-width:720px){.hero .wrap{grid-template-columns:1fr}.stack{height:200px}.dr{top:auto;width:100%;max-height:86%;border-left:0;border-top:5px solid var(--cc,var(--c0));border-radius:18px 18px 0 0;transform:translateY(105%)}.big{height:44vh}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.sheet{transform:translateX(var(--x)) rotate(var(--r))}}
 </style>
 </head>
@@ -77,7 +74,7 @@ footer{padding:30px 0 56px;color:var(--muted);font-size:14px}
 <header class="hero"><div class="wrap">
 <div class="top"><span>Pemerintah Provinsi DKI Jakarta</span><button class="theme" id="theme" type="button">Mode gelap</button></div>
 <div><h1>SIRAPI</h1><p class="exp"><b>SI</b>stem <b>R</b>ujukan <b>A</b>dministrasi <b>P</b>ersuratan <b>I</b>nstansi</p><p>Template dokumen surat Suku Dinas Kesehatan Kota Administrasi Jakarta Selatan sesuai naskah dinas. Pilih jenisnya, klik, dan unduh.</p>
-<div class="stats"><div><b id="n1">0</b><span>template</span></div><div><b id="n2">4</b><span>kategori</span></div><div><b id="n3">0</b><span>favorit Anda</span></div></div></div>
+<div class="stats"><div><b id="n1">0</b><span>template</span></div><div><b id="n2">4</b><span>kategori</span></div></div></div>
 <div class="stack" aria-hidden="true"><div class="sheet"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="sheet"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="sheet"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
 </div></header>
 
@@ -95,74 +92,68 @@ footer{padding:30px 0 56px;color:var(--muted);font-size:14px}
 <div class="ov" id="ov"></div>
 <aside class="dr" id="dr" role="dialog" aria-modal="true" aria-labelledby="dn" aria-hidden="true">
 <button class="x" id="dx" type="button" aria-label="Tutup">×</button>
-<div class="big" id="bg"><i></i><i></i><i></i><i></i></div>
+<div class="big" id="bg"><span>Memuat pratinjau…</span><iframe id="pf" title="Pratinjau template" loading="lazy"></iframe></div>
 <h3 id="dn"></h3><p id="dc"></p><p id="dd"></p>
-<div class="btns"><a class="btn p" id="da" target="_blank" rel="noopener">Unduh template (.docx)</a><a class="btn" id="dp" target="_blank" rel="noopener">Buka di Google Docs</a><button class="btn" id="df" type="button"></button></div>
+<div class="btns"><a class="btn p" id="da" target="_blank" rel="noopener">Unduh template (.docx)</a><a class="btn" id="dp" target="_blank" rel="noopener">Buka di Google Docs</a></div>
 </aside>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
 // ===== DATA: ganti id dengan ID file Google Drive milik Sudinkes Jakarta Selatan =====
+// Jika file berupa .docx/.pdf yang diunggah ke Drive (bukan Google Docs), tambahkan f:1 pada barisnya
 var T=[
-{n:"Surat Biasa",c:"Surat Dinas",d:"Surat resmi umum ke pihak luar.",id:"12-OWPCuqUeOrPuvRmpYtishTb89C3W7s"},
-{n:"Surat Biasa",c:"Surat Dinas",e:1,d:"Format surat biasa untuk dikirim lewat e-Office.",id:"1l95bOBMU062tmYoRLmMqOkHz5125Fkbv"},
-{n:"Surat Undangan",c:"Surat Dinas",d:"Undangan rapat, kegiatan, atau acara.",id:"1mnn3zNEdCA8CH0RWwqxw5q8cXvyfo9kZ"},
-{n:"Surat Edaran",c:"Surat Dinas",d:"Pemberitahuan atau penjelasan untuk banyak pihak.",id:"1BzhpUJh9SrMJ_fGWF5GrHePnJBA26u-Y"},
-{n:"Surat Panggilan",c:"Surat Dinas",d:"Memanggil pegawai atau pihak tertentu untuk hadir.",id:"1FLVK--cVEMdjuH67KrhVgzsNgSW8DP39"},
-{n:"Surat Keterangan",c:"Surat Dinas",d:"Menerangkan fakta atau status seseorang.",id:"1JELVzFfPGsT4e4MgbdoFf-O9G41agPLP"},
-{n:"Surat Keterangan Melaksanakan Tugas",c:"Surat Dinas",d:"Bukti bahwa pegawai telah melaksanakan tugas.",id:"1_fBazbG7cLb8a-Xc9xaE_NBr6ZVUXKnI"},
-{n:"Surat Rekomendasi",c:"Surat Dinas",d:"Rekomendasi resmi dari pimpinan.",id:"1BFNImUZmiXXOtaJqFuLufn_B5gCwd9b1"},
-{n:"Surat Kuasa",c:"Surat Dinas",d:"Memberi wewenang kepada pihak lain.",id:"1isXmKYGeu1LCKhxMlCcBBtilFcTzd2N6"},
-{n:"Nota Dinas",c:"Nota dan Telaahan",d:"Komunikasi internal antarpejabat atau unit.",id:"1_Qo_wN3HqJWVUpZOSqI2tLhhEum8ZGOi"},
-{n:"Nota Dinas Eksternal",c:"Nota dan Telaahan",d:"Nota dinas untuk instansi di luar Sudinkes.",id:"1k-K7eIpj3LrS6wiv2gvdVxFS-oX8u9Hr"},
-{n:"Telaah Staf",c:"Nota dan Telaahan",d:"Analisis staf sebagai bahan pertimbangan pimpinan.",id:"1ZBwen0OD8DzpOt9eUITTFxv8OhT12MzO"},
-{n:"Surat Tugas",c:"Penugasan",d:"Penugasan pegawai (format umum).",id:"1vuLZcAeVrpMEkvtRSXyx2xw-xGFIbdKE"},
-{n:"Surat Tugas",c:"Penugasan",e:1,d:"Untuk 1 orang, format e-Office.",id:"1CE1FYuNoeIkGj7zDQSHVYN_H_vCazNsI"},
-{n:"Surat Tugas",c:"Penugasan",e:1,d:"Untuk lebih dari 1 orang, format e-Office.",id:"1zS64YznahnRlTNggkMqud6vCi3nPt95l"},
-{n:"Surat Perintah",c:"Penugasan",d:"Perintah pimpinan kepada pegawai.",id:"18L5r-EBT4QYbGEDRWGSspFINejJsK6PJ"},
-{n:"Surat Instruksi",c:"Penugasan",d:"Petunjuk pelaksanaan dari pimpinan.",id:"1YZuXQi7g0lJuYK7tpuUdVy2wGI4YwN0W"},
-{n:"Surat Keputusan",c:"Penugasan",d:"Penetapan keputusan pimpinan.",id:"1I2JkHRSGzSWvHM5jly4V01TyniOqOu0J"},
-{n:"Surat Laporan",c:"Laporan dan Dokumen Kerja",d:"Laporan pelaksanaan kegiatan.",id:"1Z8SMQC-41jxSSRfK2bOXEw7IgYtzDQxC"},
-{n:"Notulen Rapat",c:"Laporan dan Dokumen Kerja",d:"Catatan hasil dan tindak lanjut rapat.",id:"1FMdpWnIVysI3XWQSqFQXjXXqqWXGOahH"},
-{n:"Berita Acara",c:"Laporan dan Dokumen Kerja",d:"Catatan resmi suatu peristiwa atau kegiatan.",id:"13zG3_AC--SuO6jGk0zZLH7PK6UHMCBIW"},
-{n:"Kesepakatan Bersama",c:"Laporan dan Dokumen Kerja",d:"Perjanjian kerja sama antarpihak.",id:"1RE25fk9VZPcQdH7J0jaBrfyZlmEaungN"},
-{n:"Kerangka Acuan Kerja (KAK)",c:"Laporan dan Dokumen Kerja",d:"Rencana dan acuan pelaksanaan kegiatan.",id:"1F5gnu_uN5lf41Uv63AliZPXP39C6TFF6"},
-{n:"Verbal",c:"Laporan dan Dokumen Kerja",d:"Naskah verbal.",id:"1mdwQpcEA1IvLe5OnlrlqzBpmqnwZzCAw"}
+{n:"Surat Biasa",c:"Surat Dinas",d:"Surat resmi umum ke pihak luar.",id:"14U4S2V6TMhVSdHAS7-JYbgzPiPtsT8hf",f:1},
+{n:"Surat Biasa",c:"Surat Dinas",e:1,d:"Format surat biasa untuk dikirim lewat e-Office.",id:"1M_XtYTNnv1Cn4j_BKC6SeLEafeyDj59w",f:1},
+{n:"Surat Undangan",c:"Surat Dinas",d:"Undangan rapat, kegiatan, atau acara.",id:"1Z9wacGO7wUJ7t5BwtkC0FSvQK1pnLTpw",f:1},
+{n:"Surat Edaran",c:"Surat Dinas",d:"Pemberitahuan atau penjelasan untuk banyak pihak.",id:"1p9kObuSRbLmm-j0uEITh8yqXR1vGhMyB",f:1},
+{n:"Surat Panggilan",c:"Surat Dinas",d:"Memanggil pegawai atau pihak tertentu untuk hadir.",id:"1sg22vuvGcQxL-JjedYFocEyXLWYqmiEt",f:1},
+{n:"Surat Keterangan",c:"Surat Dinas",d:"Menerangkan fakta atau status seseorang.",id:"161w0t0URObFPUewVeM7UYcblGVWzqIiO",f:1},
+{n:"Surat Keterangan Melaksanakan Tugas",c:"Surat Dinas",d:"Bukti bahwa pegawai telah melaksanakan tugas.",id:"1OcpOgkv6H2WDXlzp-b8UKIBDg-APRbvb",f:1},
+{n:"Surat Rekomendasi",c:"Surat Dinas",d:"Rekomendasi resmi dari pimpinan.",id:"1ySSD0bj7XHQmRgmLEmfrbYm-CntlhE_O",f:1},
+{n:"Surat Kuasa",c:"Surat Dinas",d:"Memberi wewenang kepada pihak lain.",id:"1X1E7jKqu8LL5UxV_W4-584w2P8eunjem",f:1},
+{n:"Nota Dinas",c:"Nota dan Telaahan",d:"Komunikasi internal antarpejabat atau unit.",id:"1TVemrpprv3QRlLvNMa3Bu43d1hBRUElQ",f:1},
+{n:"Nota Dinas Internal",c:"Nota dan Telaahan",d:"Nota dinas untuk lingkungan internal Sudinkes.",id:"1EbcFv2X5Pw2Z7U7YHyE8mG2B6j2rhR6F",f:1},
+{n:"Telaah Staf",c:"Nota dan Telaahan",d:"Analisis staf sebagai bahan pertimbangan pimpinan.",id:"1NNFN88lS1KyYMjuB7EwKDy-6ybH9cQt0",f:1},
+{n:"Surat Tugas",c:"Penugasan",d:"Penugasan pegawai (format umum).",id:"1iGU7CsYJwpz0QSP9F4MktxMQdTLBdPJ0",f:1},
+{n:"Surat Tugas 1 Orang",c:"Penugasan",e:1,d:"Penugasan untuk 1 orang, format e-Office.",id:"1uL9Z7CFFBdmLSk_IFUHczCbNJp_lsUys",f:1},
+{n:"Surat Tugas Lebih dari 1 Orang",c:"Penugasan",e:1,d:"Penugasan untuk lebih dari 1 orang, format e-Office.",id:"1erjzR6KQiH-EFxYhIAoE8m3dwwGSJfQN",f:1},
+{n:"Surat Perintah",c:"Penugasan",d:"Perintah pimpinan kepada pegawai.",id:"1V9apjXErxjTGNf0SJbeooP8oTR9cx3ib",f:1},
+{n:"Surat Instruksi",c:"Penugasan",d:"Petunjuk pelaksanaan dari pimpinan.",id:"1L-gqWv2VWg0y7ICC_8ZPySRKyAWmzPbN",f:1},
+{n:"Surat Keputusan",c:"Penugasan",d:"Penetapan keputusan pimpinan.",id:"13aDMqLgO3It_lEhbBKIrx5VadBO7W0Xn",f:1},
+{n:"Surat Laporan",c:"Laporan dan Dokumen Kerja",d:"Laporan pelaksanaan kegiatan.",id:"1SeqnNwRDtTG_gFXczDnMOniQ5rG6pNvg",f:1},
+{n:"Notulen Rapat",c:"Laporan dan Dokumen Kerja",d:"Catatan hasil dan tindak lanjut rapat.",id:"1z08ozM2mbCEEzMD1c4nF7HzNw7ECtynG",f:1},
+{n:"Berita Acara",c:"Laporan dan Dokumen Kerja",d:"Catatan resmi suatu peristiwa atau kegiatan.",id:"1rn3NlRtrONf7mJ5FEaJv6xjduZJgm8r1",f:1},
+{n:"Kesepakatan Bersama",c:"Laporan dan Dokumen Kerja",d:"Perjanjian kerja sama antarpihak.",id:"1d62WDZYS0kpes5WCM5iNV8Fm97hfRo10",f:1},
+{n:"Kerangka Acuan Kerja (KAK)",c:"Laporan dan Dokumen Kerja",d:"Rencana dan acuan pelaksanaan kegiatan.",id:"1g5vUvXpEj9BXOXj7DhyTs0yBEq1ZnQs1",f:1},
+{n:"Verbal",c:"Laporan dan Dokumen Kerja",d:"Naskah verbal.",id:"1cmJy67ZudsNbpouLZP467RNAm281sge4",f:1}
 ];
-var cats=["Semua"],cur="Semua",view="g",favs=[],lastBtn=null,tt;
+var cats=["Semua"],cur="Semua",view="g",lastBtn=null,tt;
 T.forEach(function(t,i){t.i=i;if(cats.indexOf(t.c)<0)cats.push(t.c)});
-cats.push("★ Favorit");
-try{favs=JSON.parse(localStorage.getItem("sipandu-fav")||"[]")}catch(e){favs=[]}
 var $=function(x){return document.getElementById(x)},q=$("q"),out=$("out");
 function esc(s){return String(s).replace(/[&<>"]/g,function(m){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]})}
-function ci(c){return Math.max(0,cats.indexOf(c)-1)}
-function saveFav(){try{localStorage.setItem("sipandu-fav",JSON.stringify(favs))}catch(e){}$("n3").textContent=favs.length}
+function ci(c){return Math.max(0,cats.indexOf(c)-1)%4}
 function toast(m){var t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(function(){t.classList.remove("on")},2200)}
 function drawChips(){$("chips").innerHTML=cats.map(function(c){return '<button class="chip" type="button" aria-pressed="'+(c===cur)+'" data-c="'+esc(c)+'">'+esc(c)+'</button>'}).join("")}
 function render(){
  var s=q.value.trim().toLowerCase(),h="",last="",n=0;
  T.forEach(function(t){
-  var ok=cur==="Semua"||t.c===cur||(cur==="★ Favorit"&&favs.indexOf(t.i)>-1);
+  var ok=cur==="Semua"||t.c===cur;
   if(!ok||(t.n+" "+t.d+" "+t.c+(t.e?" e-office":"")).toLowerCase().indexOf(s)<0)return;
   if(t.c!==last){if(last)h+="</div></section>";h+='<section class="c'+ci(t.c)+'"><h2>'+esc(t.c)+'</h2><div class="grid">';last=t.c}
-  var f=favs.indexOf(t.i)>-1;n++;
-  h+='<div class="tile c'+ci(t.c)+'"><button class="open" type="button" data-i="'+t.i+'"><div class="paper"><i></i><i></i><i></i><i></i></div><div class="name">'+esc(t.n)+'</div>'+(t.e?'<span class="tag">e-Office</span>':"")+'<div class="desc">'+esc(t.d)+'</div></button><button class="star" type="button" data-s="'+t.i+'" aria-pressed="'+f+'" aria-label="Favorit: '+esc(t.n)+'">'+(f?"★":"☆")+'</button></div>'
+  n++;
+  h+='<div class="tile c'+ci(t.c)+'"><button class="open" type="button" data-i="'+t.i+'"><div class="paper"><i></i><i></i><i></i><i></i></div><div class="name">'+esc(t.n)+'</div>'+(t.e?'<span class="tag">e-Office</span>':"")+'<div class="desc">'+esc(t.d)+'</div></button></div>'
  });
  if(last)h+="</div></section>";
- out.innerHTML=h||'<div class="empty">'+(cur==="★ Favorit"&&!q.value?"Belum ada favorit. Tekan ☆ pada template yang sering Anda pakai.":"Tidak ada template yang cocok. Coba kata kunci lain atau pilih “Semua”.")+'</div>';
+ out.innerHTML=h||'<div class="empty">'+'Tidak ada template yang cocok. Coba kata kunci lain atau pilih “Semua”.'+'</div>';
  $("count").textContent=n+" template ditampilkan";out.className=view==="l"?"list":"";
 }
 function openD(i){var t=T[i],d=$("dr");d.style.setProperty("--cc","var(--c"+ci(t.c)+")");$("bg").style.setProperty("--cc","var(--c"+ci(t.c)+")");
  $("dn").textContent=t.n+(t.e?" (e-Office)":"");$("dc").textContent=t.c;$("dd").textContent=t.d;
- $("da").href="https://docs.google.com/document/d/"+t.id+"/export?format=docx";$("dp").href="https://docs.google.com/document/d/"+t.id+"/edit";
+ $("da").href=t.f?"https://drive.google.com/uc?export=download&id="+t.id:"https://docs.google.com/document/d/"+t.id+"/export?format=docx";$("dp").href=t.f?"https://drive.google.com/file/d/"+t.id+"/view":"https://docs.google.com/document/d/"+t.id+"/edit";$("pf").src=t.f?"https://drive.google.com/file/d/"+t.id+"/preview":"https://docs.google.com/document/d/"+t.id+"/preview";
  $("da").onclick=function(){toast("Mengunduh "+t.n+"…")};
- var f=function(){var on=favs.indexOf(i)>-1;$("df").textContent=on?"★ Hapus dari favorit":"☆ Simpan ke favorit"};f();
- $("df").onclick=function(){tog(i);f()};
  d.classList.add("on");$("ov").classList.add("on");d.setAttribute("aria-hidden","false");$("dx").focus()}
-function closeD(){$("dr").classList.remove("on");$("ov").classList.remove("on");$("dr").setAttribute("aria-hidden","true");if(lastBtn)lastBtn.focus()}
-function tog(i){var k=favs.indexOf(i);if(k>-1)favs.splice(k,1);else favs.push(i);saveFav();render();toast(k>-1?"Dihapus dari favorit":"Disimpan ke favorit")}
+function closeD(){$("dr").classList.remove("on");$("ov").classList.remove("on");$("dr").setAttribute("aria-hidden","true");$("pf").removeAttribute("src");if(lastBtn)lastBtn.focus()}
 out.addEventListener("click",function(e){
- var s=e.target.closest("[data-s]");if(s){tog(+s.getAttribute("data-s"));var b=out.querySelector('[data-s="'+s.getAttribute("data-s")+'"]');if(b)b.classList.add("pop");return}
  var o=e.target.closest(".open");if(o){lastBtn=o;openD(+o.getAttribute("data-i"))}});
 $("chips").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;cur=b.getAttribute("data-c");drawChips();render()});
 $("dx").onclick=closeD;$("ov").onclick=closeD;q.addEventListener("input",render);
@@ -170,8 +161,38 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")closeD();els
 function setV(v){view=v;$("vg").setAttribute("aria-pressed",v==="g");$("vl").setAttribute("aria-pressed",v==="l");render()}
 $("vg").onclick=function(){setV("g")};$("vl").onclick=function(){setV("l")};
 $("theme").onclick=function(){var r=document.documentElement,d=r.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");d=d==="dark"?"light":"dark";r.setAttribute("data-theme",d);this.textContent=d==="dark"?"Mode terang":"Mode gelap"};
-if(matchMedia("(prefers-color-scheme:dark)").matches)$("theme").textContent="Mode terang";
-$("n1").textContent=T.length;saveFav();drawChips();render();
+
+$("n1").textContent=T.length;$("n2").textContent=cats.length-1;drawChips();render();
+// ===== DAFTAR DARI GOOGLE SHEETS (opsional) =====
+// Tempel link CSV hasil File > Bagikan > Publikasikan ke web. Kosongkan untuk memakai daftar di atas.
+var SHEET_URL="https://docs.google.com/spreadsheets/d/e/2PACX-1vSkaUcLc_BX0Tx5v2e4ncz7I1UnGAm6kW8loFJv0pSBCkxxH3pk6oKA4YrBw012ssfrmCuS8l2gON_q/pub?output=csv";
+function parseCSV(t){var r=[],row=[],c="",q=false,i,ch;
+ for(i=0;i<t.length;i++){ch=t.charAt(i);
+  if(q){if(ch=='"'){if(t.charAt(i+1)=='"'){c+='"';i++}else q=false}else c+=ch}
+  else if(ch=='"')q=true;
+  else if(ch==","){row.push(c);c=""}
+  else if(ch=="\n"){row.push(c);r.push(row);row=[];c=""}
+  else if(ch!="\r")c+=ch}
+ if(c!==""||row.length){row.push(c);r.push(row)}return r}
+function gid(v){var m=v.match(/\/d\/([\w-]+)/)||v.match(/[?&]id=([\w-]+)/);return m?m[1]:v}
+function loadSheet(){
+ if(!SHEET_URL)return;
+ fetch(SHEET_URL).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(txt){
+  var rows=parseCSV(txt),h=rows.shift().map(function(x){return x.trim().toLowerCase()});
+  var col=function(r,k){var j=h.indexOf(k);return j<0?"":(r[j]||"").trim()};
+  var list=[],order=[];
+  rows.forEach(function(r){
+   var n=col(r,"nama"),id=gid(col(r,"id"));
+   if(!n||!id||col(r,"tampil").toLowerCase()==="tidak")return;
+   var c=col(r,"kategori")||"Lainnya";if(order.indexOf(c)<0)order.push(c);
+   list.push({n:n,c:c,d:col(r,"deskripsi"),id:id,f:col(r,"tipe").toLowerCase()==="file"?1:0,e:col(r,"eoffice").toLowerCase()==="ya"?1:0})});
+  if(!list.length)return;
+  list=list.map(function(t,k){t.o=k;return t}).sort(function(a,b){return order.indexOf(a.c)-order.indexOf(b.c)||a.o-b.o});
+  list.forEach(function(t,k){t.i=k});
+  T=list;cats=["Semua"].concat(order);cur="Semua";
+  $("n1").textContent=T.length;$("n2").textContent=order.length;drawChips();render();
+ }).catch(function(){})}
+loadSheet();
 </script>
 </body>
 </html>
