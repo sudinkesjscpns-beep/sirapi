@@ -1,206 +1,125 @@
 <!DOCTYPE html>
 <html lang="id" data-theme="light">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="SIRAPI: template dokumen surat Suku Dinas Kesehatan Kota Administrasi Jakarta Selatan sesuai naskah dinas.">
-<meta name="theme-color" content="#0e3b35">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%93%84%3C/text%3E%3C/svg%3E">
-<title>SIRAPI – Template Surat Sudinkes Jakarta Selatan</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Public+Sans:wght@400;500;600&display=swap">
-<style>
-:root{--bg:#eef3f1;--surface:#fff;--ink:#12302b;--muted:#5a6f6b;--line:#d3dfdb;--accent:#0b6b5f;--on:#fff;--soft:#e0efeb;--hero:#0e3b35;--hero-ink:#eaf5f2;--c0:#0b6b5f;--c1:#b4731a;--c2:#4a56c2;--c3:#a23d72;--shadow:0 10px 28px -14px rgba(14,59,53,.45);
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1816;--surface:#13251f;--ink:#e6f1ee;--muted:#9bb2ad;--line:#27403b;--accent:#4fc3b0;--on:#062521;--soft:#1b332f;--hero:#0a2824;--c0:#4fc3b0;--c1:#e0a44f;--c2:#8d99ff;--c3:#e486b6;--shadow:0 10px 28px -14px #000;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0c1816;--surface:#13251f;--ink:#e6f1ee;--muted:#9bb2ad;--line:#27403b;--accent:#4fc3b0;--on:#062521;--soft:#1b332f;--hero:#0a2824;--c0:#4fc3b0;--c1:#e0a44f;--c2:#8d99ff;--c3:#e486b6;--shadow:0 10px 28px -14px #000;color-scheme:dark}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 "Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
-button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-.hero{background:var(--hero);color:var(--hero-ink);overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center;padding-top:40px;padding-bottom:44px;position:relative}
-.top{display:flex;justify-content:space-between;align-items:center;grid-column:1/-1;font-size:14px;opacity:.9}
-.theme{background:transparent;border:1.5px solid rgba(234,245,242,.4);color:var(--hero-ink);border-radius:999px;min-height:44px;padding:0 16px;font-size:13px}
-h1{font:800 clamp(34px,6vw,58px)/1.02 "Bricolage Grotesque","Public Sans",sans-serif;letter-spacing:-.02em;margin:14px 0 14px}
-.hero p{margin:0;max-width:44ch;opacity:.9}.hero p+p{margin-top:12px}.hero .exp{font-weight:500;opacity:1}.hero .exp b{color:#8fe0d0;font-weight:700}
-.stats{display:flex;gap:26px;margin-top:22px}
-.stats b{display:block;font:700 30px/1 "Bricolage Grotesque",sans-serif}.stats span{font-size:13px;opacity:.8}
-.stack{position:relative;height:230px}
-.sheet{position:absolute;left:50%;top:10px;width:150px;height:200px;margin-left:-75px;background:#fbfdfc;border-radius:6px;box-shadow:0 18px 30px -12px rgba(0,0,0,.5);padding:16px 14px;transform-origin:50% 100%;animation:fan .9s cubic-bezier(.2,.8,.2,1) both}
-.sheet i{display:block;height:5px;border-radius:3px;background:#cfdcd8;margin-bottom:9px}.sheet i:first-child{width:55%;background:var(--c0)}.sheet i:nth-child(3n){width:80%}
-.sheet:nth-child(1){--r:-16deg;--x:-46px;animation-delay:.05s}.sheet:nth-child(2){--r:-4deg;--x:-8px;animation-delay:.15s}.sheet:nth-child(3){--r:10deg;--x:36px;animation-delay:.25s}
-@keyframes fan{from{transform:translateX(0) rotate(0);opacity:0}to{transform:translateX(var(--x)) rotate(var(--r));opacity:1}}
-.tools{display:flex;flex-direction:column;gap:12px;padding-top:22px}
-.sr{display:flex;gap:10px;flex-wrap:wrap}
-.search{flex:1;min-width:220px;min-height:48px;padding:0 16px;font:inherit;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:10px}
-.seg{display:flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
-.seg button{border:0;background:none;min-height:44px;padding:0 16px;font-size:14px}.seg button[aria-pressed="true"]{background:var(--accent);color:var(--on)}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:500;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);transition:transform .15s}
-.chip:active{transform:scale(.95)}.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on)}
-.count{font-size:14px;color:var(--muted);margin:14px 0 0}
-h2{font:700 20px/1.2 "Bricolage Grotesque",sans-serif;margin:30px 0 14px;display:flex;align-items:center;gap:10px}
-h2:before{content:"";width:12px;height:12px;border-radius:3px;background:var(--cc)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
-.tile{position:relative;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;transition:transform .2s,box-shadow .2s,border-color .2s}
-.tile:hover{transform:translateY(-4px) rotate(-.4deg);box-shadow:var(--shadow);border-color:var(--cc)}
-.open{display:block;width:100%;text-align:left;background:none;border:0;padding:12px 12px 14px;border-radius:12px}
-.paper{position:relative;height:104px;border-radius:6px 22px 6px 6px;background:var(--soft);border-top:5px solid var(--cc);padding:12px 12px 0;overflow:hidden;margin-bottom:12px}
-.paper:after{content:"";position:absolute;right:0;top:0;width:22px;height:22px;background:linear-gradient(225deg,var(--surface) 50%,rgba(0,0,0,.12) 50%)}
-.paper i{display:block;height:4px;border-radius:2px;background:var(--line);margin-bottom:8px}.paper i:nth-child(2){width:70%}.paper i:nth-child(4){width:50%}
-.name{font-weight:600;line-height:1.3;padding-right:26px}
-.tag{display:inline-block;margin-top:6px;padding:1px 8px;border-radius:4px;background:var(--soft);color:var(--accent);font-size:12px;font-weight:600}
-.desc{display:none;color:var(--muted);font-size:14px;margin-top:2px}
-.list .grid{grid-template-columns:1fr;gap:8px}.list .paper{display:none}.list .open{padding:14px 18px}.list .desc{display:block}.list .tile:hover{transform:translateX(4px)}
-.c0{--cc:var(--c0)}.c1{--cc:var(--c1)}.c2{--cc:var(--c2)}.c3{--cc:var(--c3)}
-.empty{padding:50px 0;text-align:center;color:var(--muted)}
-footer{padding:30px 0 56px;color:var(--muted);font-size:14px}
-.ov{position:fixed;inset:0;background:rgba(5,20,17,.55);opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
-.ov.on{opacity:1;pointer-events:auto}
-.dr{position:fixed;top:0;right:0;bottom:0;width:min(560px,100%);background:var(--surface);z-index:21;transform:translateX(105%);visibility:hidden;transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility 0s .28s;padding:calc(22px + env(safe-area-inset-top,0px)) 22px calc(22px + env(safe-area-inset-bottom,0px));overflow:auto;border-left:5px solid var(--cc,var(--c0))}
-.dr.on{transform:none;visibility:visible;transition-delay:0s}.dr .hint{font-size:13px;margin-bottom:14px}
-.dr .x{position:absolute;right:14px;top:calc(12px + env(safe-area-inset-top,0px));width:38px;height:38px;border:0;background:var(--soft);border-radius:50%;font-size:20px}
-.big{position:relative;height:340px;margin:34px 0 14px;border-radius:8px;background:var(--soft);border-top:6px solid var(--cc);overflow:hidden;display:grid;place-items:center;color:var(--muted);font-size:14px}.big iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff;opacity:0;transition:opacity .2s}.big iframe.ok{opacity:1}
-.big i{display:block;height:6px;border-radius:3px;background:var(--line);margin-bottom:11px}.big i:nth-child(2){width:75%}.big i:nth-child(4){width:55%}
-.dr h3{font:700 24px/1.15 "Bricolage Grotesque",sans-serif;margin:0 0 8px}.dr p{color:var(--muted);margin:0 0 6px}
-.btns{display:flex;flex-direction:column;gap:10px;margin-top:20px}
-.btn{display:block;text-align:center;text-decoration:none;font-weight:600;padding:13px 16px;border-radius:10px;border:1.5px solid var(--accent);color:var(--accent);background:none}
-.btn.p{background:var(--accent);color:var(--on)}.btn:hover{filter:brightness(1.1)}
-.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:30}
-.toast.on{opacity:1;transform:translate(-50%,0)}
-@media (max-width:720px){.hero .wrap{grid-template-columns:1fr}.stack{height:200px}.dr{top:auto;width:100%;max-height:86%;border-left:0;border-top:5px solid var(--cc,var(--c0));border-radius:18px 18px 0 0;transform:translateY(105%)}.big{height:44vh}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.sheet{transform:translateX(var(--x)) rotate(var(--r))}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="SIRAPI: template dokumen surat Suku Dinas Kesehatan Kota Administrasi Jakarta Selatan sesuai naskah dinas.">
+  <meta name="theme-color" content="#0e3b35">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%93%84%3C/text%3E%3C/svg%3E">
+  <title>SIRAPI – Template Surat Sudinkes Jakarta Selatan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Public+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="assets/js/app.js" defer></script>
 </head>
 <body>
-<noscript><p style="padding:20px">Halaman ini memerlukan JavaScript. Aktifkan JavaScript di browser Anda.</p></noscript>
-<header class="hero"><div class="wrap">
-<div class="top"><span>Pemerintah Provinsi DKI Jakarta</span><button class="theme" id="theme" type="button">Mode gelap</button></div>
-<div><h1>SIRAPI</h1><p class="exp"><b>SI</b>stem <b>R</b>ujukan <b>A</b>dministrasi <b>P</b>ersuratan <b>I</b>nstansi</p><p>Template dokumen surat Suku Dinas Kesehatan Kota Administrasi Jakarta Selatan sesuai naskah dinas. Pilih jenisnya, klik, dan unduh.</p>
-<div class="stats"><div><b id="n1">0</b><span>template</span></div><div><b id="n2">4</b><span>kategori</span></div></div></div>
-<div class="stack" aria-hidden="true"><div class="sheet"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="sheet"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="sheet"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-</div></header>
+  <a class="skip-link" href="#mainContent">Langsung ke daftar template</a>
 
-<main class="wrap">
-<div class="tools">
-<div class="sr"><input class="search" id="q" type="search" placeholder="Cari template… (tekan / untuk mencari)" aria-label="Cari template surat" autocomplete="off">
-<div class="seg" role="group" aria-label="Tampilan"><button type="button" id="vg" aria-pressed="true">Kotak</button><button type="button" id="vl" aria-pressed="false">Daftar</button></div></div>
-<div class="chips" id="chips" role="group" aria-label="Filter kategori"></div>
-</div>
-<p class="count" id="count" aria-live="polite"></p>
-<div id="out"></div>
-</main>
-<footer><div class="wrap">Template mengikuti ketentuan naskah dinas yang berlaku. Jika ada template yang tidak bisa dibuka atau perlu diperbarui, hubungi admin layanan ini.</div></footer>
+  <noscript>
+    <p class="noscript-banner">Halaman ini memerlukan JavaScript. Aktifkan JavaScript di browser Anda untuk mencari dan mengunduh template.</p>
+  </noscript>
 
-<div class="ov" id="ov"></div>
-<aside class="dr" id="dr" role="dialog" aria-modal="true" aria-labelledby="dn" aria-hidden="true">
-<button class="x" id="dx" type="button" aria-label="Tutup">×</button>
-<div class="big" id="bg"><span>Memuat pratinjau…</span><iframe id="pf" title="Pratinjau template" tabindex="-1" loading="lazy"></iframe></div>
-<p class="hint">Pratinjau kosong atau meminta login? Pastikan akses file “Siapa saja yang memiliki link”, atau pakai tombol Buka di Google Docs.</p>
-<h3 id="dn"></h3><p id="dc"></p><p id="dd"></p>
-<div class="btns"><a class="btn p" id="da" target="_blank" rel="noopener">Unduh template (.docx)</a><a class="btn" id="dp" target="_blank" rel="noopener">Buka di Google Docs</a></div>
-</aside>
-<div class="toast" id="toast" role="status"></div>
+  <div class="offline-banner" id="offlineBanner" role="alert" hidden>
+    Koneksi internet terputus (Mode Offline). Anda tetap dapat mencari daftar template, namun pratinjau dan unduhan memerlukan koneksi internet.
+  </div>
 
-<script>
-// ===== DATA: ganti id dengan ID file Google Drive milik Sudinkes Jakarta Selatan =====
-// Jika file berupa .docx/.pdf yang diunggah ke Drive (bukan Google Docs), tambahkan f:1 pada barisnya
-var T=[
-{n:"Surat Biasa",c:"Surat Dinas",d:"Surat resmi umum ke pihak luar.",id:"14U4S2V6TMhVSdHAS7-JYbgzPiPtsT8hf",f:1},
-{n:"Surat Biasa",c:"Surat Dinas",e:1,d:"Format surat biasa untuk dikirim lewat e-Office.",id:"1M_XtYTNnv1Cn4j_BKC6SeLEafeyDj59w",f:1},
-{n:"Surat Undangan",c:"Surat Dinas",d:"Undangan rapat, kegiatan, atau acara.",id:"1Z9wacGO7wUJ7t5BwtkC0FSvQK1pnLTpw",f:1},
-{n:"Surat Edaran",c:"Surat Dinas",d:"Pemberitahuan atau penjelasan untuk banyak pihak.",id:"1p9kObuSRbLmm-j0uEITh8yqXR1vGhMyB",f:1},
-{n:"Surat Panggilan",c:"Surat Dinas",d:"Memanggil pegawai atau pihak tertentu untuk hadir.",id:"1sg22vuvGcQxL-JjedYFocEyXLWYqmiEt",f:1},
-{n:"Surat Keterangan",c:"Surat Dinas",d:"Menerangkan fakta atau status seseorang.",id:"161w0t0URObFPUewVeM7UYcblGVWzqIiO",f:1},
-{n:"Surat Keterangan Melaksanakan Tugas",c:"Surat Dinas",d:"Bukti bahwa pegawai telah melaksanakan tugas.",id:"1OcpOgkv6H2WDXlzp-b8UKIBDg-APRbvb",f:1},
-{n:"Surat Rekomendasi",c:"Surat Dinas",d:"Rekomendasi resmi dari pimpinan.",id:"1ySSD0bj7XHQmRgmLEmfrbYm-CntlhE_O",f:1},
-{n:"Surat Kuasa",c:"Surat Dinas",d:"Memberi wewenang kepada pihak lain.",id:"1X1E7jKqu8LL5UxV_W4-584w2P8eunjem",f:1},
-{n:"Nota Dinas",c:"Nota dan Telaahan",d:"Komunikasi internal antarpejabat atau unit.",id:"1TVemrpprv3QRlLvNMa3Bu43d1hBRUElQ",f:1},
-{n:"Nota Dinas Internal",c:"Nota dan Telaahan",d:"Nota dinas untuk lingkungan internal Sudinkes.",id:"1EbcFv2X5Pw2Z7U7YHyE8mG2B6j2rhR6F",f:1},
-{n:"Telaah Staf",c:"Nota dan Telaahan",d:"Analisis staf sebagai bahan pertimbangan pimpinan.",id:"1NNFN88lS1KyYMjuB7EwKDy-6ybH9cQt0",f:1},
-{n:"Surat Tugas",c:"Penugasan",d:"Penugasan pegawai (format umum).",id:"1iGU7CsYJwpz0QSP9F4MktxMQdTLBdPJ0",f:1},
-{n:"Surat Tugas 1 Orang",c:"Penugasan",e:1,d:"Penugasan untuk 1 orang, format e-Office.",id:"1uL9Z7CFFBdmLSk_IFUHczCbNJp_lsUys",f:1},
-{n:"Surat Tugas Lebih dari 1 Orang",c:"Penugasan",e:1,d:"Penugasan untuk lebih dari 1 orang, format e-Office.",id:"1erjzR6KQiH-EFxYhIAoE8m3dwwGSJfQN",f:1},
-{n:"Surat Perintah",c:"Penugasan",d:"Perintah pimpinan kepada pegawai.",id:"1V9apjXErxjTGNf0SJbeooP8oTR9cx3ib",f:1},
-{n:"Surat Instruksi",c:"Penugasan",d:"Petunjuk pelaksanaan dari pimpinan.",id:"1L-gqWv2VWg0y7ICC_8ZPySRKyAWmzPbN",f:1},
-{n:"Surat Keputusan",c:"Penugasan",d:"Penetapan keputusan pimpinan.",id:"13aDMqLgO3It_lEhbBKIrx5VadBO7W0Xn",f:1},
-{n:"Surat Laporan",c:"Laporan dan Dokumen Kerja",d:"Laporan pelaksanaan kegiatan.",id:"1SeqnNwRDtTG_gFXczDnMOniQ5rG6pNvg",f:1},
-{n:"Notulen Rapat",c:"Laporan dan Dokumen Kerja",d:"Catatan hasil dan tindak lanjut rapat.",id:"1z08ozM2mbCEEzMD1c4nF7HzNw7ECtynG",f:1},
-{n:"Berita Acara",c:"Laporan dan Dokumen Kerja",d:"Catatan resmi suatu peristiwa atau kegiatan.",id:"1rn3NlRtrONf7mJ5FEaJv6xjduZJgm8r1",f:1},
-{n:"Kesepakatan Bersama",c:"Laporan dan Dokumen Kerja",d:"Perjanjian kerja sama antarpihak.",id:"1d62WDZYS0kpes5WCM5iNV8Fm97hfRo10",f:1},
-{n:"Kerangka Acuan Kerja (KAK)",c:"Laporan dan Dokumen Kerja",d:"Rencana dan acuan pelaksanaan kegiatan.",id:"1g5vUvXpEj9BXOXj7DhyTs0yBEq1ZnQs1",f:1},
-{n:"Verbal",c:"Laporan dan Dokumen Kerja",d:"Naskah verbal.",id:"1cmJy67ZudsNbpouLZP467RNAm281sge4",f:1}
-];
-var cats=["Semua"],cur="Semua",view="g",lastBtn=null,tt;
-T.forEach(function(t,i){t.i=i;if(cats.indexOf(t.c)<0)cats.push(t.c)});
-var $=function(x){return document.getElementById(x)},q=$("q"),out=$("out");
-function esc(s){return String(s).replace(/[&<>"]/g,function(m){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]})}
-function ci(c){return Math.max(0,cats.indexOf(c)-1)%4}
-function toast(m){var t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(function(){t.classList.remove("on")},2200)}
-function drawChips(){$("chips").innerHTML=cats.map(function(c){return '<button class="chip" type="button" aria-pressed="'+(c===cur)+'" data-c="'+esc(c)+'">'+esc(c)+'</button>'}).join("")}
-function render(){
- var s=q.value.trim().toLowerCase(),h="",last="",n=0;
- T.forEach(function(t){
-  var ok=cur==="Semua"||t.c===cur;
-  if(!ok||(t.n+" "+t.d+" "+t.c+(t.e?" e-office":"")).toLowerCase().indexOf(s)<0)return;
-  if(t.c!==last){if(last)h+="</div></section>";h+='<section class="c'+ci(t.c)+'"><h2>'+esc(t.c)+'</h2><div class="grid">';last=t.c}
-  n++;
-  h+='<div class="tile c'+ci(t.c)+'"><button class="open" type="button" data-i="'+t.i+'"><div class="paper"><i></i><i></i><i></i><i></i></div><div class="name">'+esc(t.n)+'</div>'+(t.e?'<span class="tag">e-Office</span>':"")+'<div class="desc">'+esc(t.d)+'</div></button></div>'
- });
- if(last)h+="</div></section>";
- out.innerHTML=h||'<div class="empty">'+'Tidak ada template yang cocok. Coba kata kunci lain atau pilih “Semua”.'+'</div>';
- $("count").textContent=n+" template ditampilkan";out.className=view==="l"?"list":"";
-}
-function openD(i){var t=T[i],d=$("dr");d.style.setProperty("--cc","var(--c"+ci(t.c)+")");$("bg").style.setProperty("--cc","var(--c"+ci(t.c)+")");
- $("dn").textContent=t.n+(t.e?" (e-Office)":"");$("dc").textContent=t.c;$("dd").textContent=t.d;
- $("da").href=t.f?"https://drive.google.com/uc?export=download&id="+t.id:"https://docs.google.com/document/d/"+t.id+"/export?format=docx";$("dp").href=t.f?"https://drive.google.com/file/d/"+t.id+"/view":"https://docs.google.com/document/d/"+t.id+"/edit";$("pf").classList.remove("ok");$("pf").onload=function(){this.classList.add("ok")};$("pf").src=t.f?"https://drive.google.com/file/d/"+t.id+"/preview":"https://docs.google.com/document/d/"+t.id+"/preview";
- $("da").onclick=function(){toast("Mengunduh "+t.n+"…")};
- d.classList.add("on");$("ov").classList.add("on");document.body.style.overflow="hidden";d.setAttribute("aria-hidden","false");$("dx").focus()}
-function closeD(){$("dr").classList.remove("on");$("ov").classList.remove("on");$("dr").setAttribute("aria-hidden","true");$("pf").removeAttribute("src");document.body.style.overflow="";if(lastBtn)lastBtn.focus()}
-out.addEventListener("click",function(e){
- var o=e.target.closest(".open");if(o){lastBtn=o;openD(+o.getAttribute("data-i"))}});
-$("chips").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;cur=b.getAttribute("data-c");drawChips();render()});
-$("dx").onclick=closeD;$("ov").onclick=closeD;q.addEventListener("input",render);
-document.addEventListener("keydown",function(e){var d=$("dr"),open=d.classList.contains("on");
- if(e.key==="Escape")closeD();
- else if(e.key==="Tab"&&open){var f=d.querySelectorAll("a[href],button"),a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}
- else if(e.key==="/"&&!open&&document.activeElement!==q){e.preventDefault();q.focus()}});
-function setV(v){view=v;$("vg").setAttribute("aria-pressed",v==="g");$("vl").setAttribute("aria-pressed",v==="l");render()}
-$("vg").onclick=function(){setV("g")};$("vl").onclick=function(){setV("l")};
-$("theme").onclick=function(){var r=document.documentElement,d=r.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");d=d==="dark"?"light":"dark";r.setAttribute("data-theme",d);this.textContent=d==="dark"?"Mode terang":"Mode gelap"};
+  <header class="hero">
+    <div class="container hero-grid">
+      <div class="hero-topbar">
+        <span>Pemerintah Provinsi DKI Jakarta</span>
+        <button class="theme-toggle-btn" id="themeToggleBtn" type="button" aria-label="Ubah tema tampilan">Mode gelap</button>
+      </div>
 
-$("n1").textContent=T.length;$("n2").textContent=cats.length-1;drawChips();render();
-// ===== DAFTAR DARI GOOGLE SHEETS (opsional) =====
-// Tempel link CSV hasil File > Bagikan > Publikasikan ke web. Kosongkan untuk memakai daftar di atas.
-var SHEET_URL="";
-function parseCSV(t){var r=[],row=[],c="",q=false,i,ch;
- for(i=0;i<t.length;i++){ch=t.charAt(i);
-  if(q){if(ch=='"'){if(t.charAt(i+1)=='"'){c+='"';i++}else q=false}else c+=ch}
-  else if(ch=='"')q=true;
-  else if(ch==","){row.push(c);c=""}
-  else if(ch=="\n"){row.push(c);r.push(row);row=[];c=""}
-  else if(ch!="\r")c+=ch}
- if(c!==""||row.length){row.push(c);r.push(row)}return r}
-function gid(v){var m=v.match(/\/d\/([\w-]+)/)||v.match(/[?&]id=([\w-]+)/);return m?m[1]:v.replace(/[^\w-]/g,"")}
-function loadSheet(){
- if(!SHEET_URL)return;
- var ac=window.AbortController?new AbortController():null,to=setTimeout(function(){if(ac)ac.abort()},8000);fetch(SHEET_URL,ac?{signal:ac.signal}:{}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(txt){clearTimeout(to);
-  var rows=parseCSV(txt),h=rows.shift().map(function(x){return x.trim().toLowerCase()});
-  var col=function(r,k){var j=h.indexOf(k);return j<0?"":(r[j]||"").trim()};
-  var list=[],order=[];
-  rows.forEach(function(r){
-   var n=col(r,"nama"),id=gid(col(r,"id"));
-   if(!n||!id||col(r,"tampil").toLowerCase()==="tidak")return;
-   var c=col(r,"kategori")||"Lainnya";if(order.indexOf(c)<0)order.push(c);
-   list.push({n:n,c:c,d:col(r,"deskripsi"),id:id,f:col(r,"tipe").toLowerCase()==="file"?1:0,e:col(r,"eoffice").toLowerCase()==="ya"?1:0})});
-  if(!list.length)return;
-  list=list.map(function(t,k){t.o=k;return t}).sort(function(a,b){return order.indexOf(a.c)-order.indexOf(b.c)||a.o-b.o});
-  list.forEach(function(t,k){t.i=k});
-  T=list;cats=["Semua"].concat(order);cur="Semua";
-  $("n1").textContent=T.length;$("n2").textContent=order.length;drawChips();render();
- }).catch(function(){clearTimeout(to);toast("Daftar terbaru tidak dapat dimuat. Menampilkan daftar bawaan.")})}
-loadSheet();
-</script>
+      <div>
+        <h1>SIRAPI</h1>
+        <p class="hero-expansion"><b>SI</b>stem <b>R</b>ujukan <b>A</b>dministrasi <b>P</b>ersuratan <b>I</b>nstansi</p>
+        <p>Template dokumen surat Suku Dinas Kesehatan Kota Administrasi Jakarta Selatan sesuai naskah dinas. Pilih jenisnya, klik, dan unduh.</p>
+        <div class="hero-stats">
+          <div>
+            <b id="totalTemplatesCount">0</b>
+            <span>template</span>
+          </div>
+          <div>
+            <b id="totalCategoriesCount">4</b>
+            <span>kategori</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="document-stack" aria-hidden="true">
+        <div class="paper-sheet"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="paper-sheet"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="paper-sheet"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="mainContent">
+    <section class="toolbar" aria-label="Pencarian dan filter template">
+      <div class="search-row">
+        <input
+          class="search-input"
+          id="searchInput"
+          type="search"
+          placeholder="Cari template… (tekan / untuk mencari)"
+          aria-label="Cari template surat"
+          autocomplete="off"
+        >
+        <div class="view-switcher" role="group" aria-label="Mode tampilan">
+          <button class="view-toggle-btn" type="button" id="gridViewBtn" aria-pressed="true">Kotak</button>
+          <button class="view-toggle-btn" type="button" id="listViewBtn" aria-pressed="false">Daftar</button>
+        </div>
+      </div>
+
+      <div class="category-chips" id="categoryChips" role="group" aria-label="Filter kategori"></div>
+    </section>
+
+    <p class="result-count" id="resultCount" aria-live="polite"></p>
+    <div id="templateOutput"></div>
+    <div class="pagination-bar" id="paginationBar" hidden></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      Template mengikuti ketentuan naskah dinas yang berlaku. Jika ada template yang tidak bisa dibuka atau perlu diperbarui, hubungi admin layanan ini.
+    </div>
+  </footer>
+
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+
+  <aside
+    class="detail-drawer"
+    id="detailDrawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="drawerTitle"
+    aria-hidden="true"
+  >
+    <button class="drawer-close-btn" id="drawerCloseBtn" type="button" aria-label="Tutup panel pratinjau">×</button>
+
+    <div class="preview-frame-box" id="previewBox">
+      <div class="preview-status" id="previewStatus">
+        <span class="spinner" id="previewSpinner" aria-hidden="true"></span>
+        <span id="previewStatusText">Memuat pratinjau dokumen…</span>
+      </div>
+      <iframe id="previewIframe" title="Pratinjau dokumen template" tabindex="-1" loading="lazy"></iframe>
+    </div>
+
+    <p class="preview-hint">
+      Pratinjau kosong atau meminta login? Pastikan akses file “Siapa saja yang memiliki link”, atau gunakan tombol Buka di Google Docs.
+    </p>
+
+    <h2 class="drawer-title" id="drawerTitle"></h2>
+    <p class="drawer-meta" id="drawerCategory"></p>
+    <p class="drawer-desc" id="drawerDescription"></p>
+
+    <div class="drawer-actions">
+      <a class="action-btn action-btn-primary" id="downloadLink" target="_blank" rel="noopener">Unduh template (.docx)</a>
+      <a class="action-btn" id="openDocsLink" target="_blank" rel="noopener">Buka di Google Docs</a>
+    </div>
+  </aside>
+
+  <div class="toast" id="toastNotification" role="status" aria-live="polite"></div>
 </body>
 </html>
