@@ -365,13 +365,12 @@
       } else if (char === ",") {
         currentRow.push(currentCell);
         currentCell = "";
-      } else if (char === "
-") {
+      } else if (char === "\n") {
         currentRow.push(currentCell);
         rows.push(currentRow);
         currentRow = [];
         currentCell = "";
-      } else if (char !== "") {
+      } else if (char !== "\r") {
         currentCell += char;
       }
     }
