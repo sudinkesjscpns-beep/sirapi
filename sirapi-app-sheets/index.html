@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="SIRAPI: template dokumen surat Suku Dinas Kesehatan Kota Administrasi Jakarta Selatan sesuai naskah dinas.">
+  <meta name="theme-color" content="#0e3b35">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%93%84%3C/text%3E%3C/svg%3E">
+  <title>SIRAPI – Template Surat Sudinkes Jakarta Selatan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Public+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="assets/js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Langsung ke daftar template</a>
+
+  <noscript>
+    <p class="noscript-banner">Halaman ini memerlukan JavaScript. Aktifkan JavaScript di browser Anda untuk mencari dan mengunduh template.</p>
+  </noscript>
+
+  <div class="offline-banner" id="offlineBanner" role="alert" hidden>
+    Koneksi internet terputus (Mode Offline). Anda tetap dapat mencari daftar template tersimpan, namun pratinjau dan unduhan memerlukan koneksi internet.
+  </div>
+
+  <header class="hero">
+    <div class="container hero-grid">
+      <div class="hero-topbar">
+        <span>Pemerintah Provinsi DKI Jakarta</span>
+        <button class="theme-toggle-btn" id="themeToggleBtn" type="button" aria-label="Ubah tema tampilan">Mode gelap</button>
+      </div>
+
+      <div>
+        <h1>SIRAPI</h1>
+        <p class="hero-expansion"><b>SI</b>stem <b>R</b>ujukan <b>A</b>dministrasi <b>P</b>ersuratan <b>I</b>nstansi</p>
+        <p>Template dokumen surat Suku Dinas Kesehatan Kota Administrasi Jakarta Selatan sesuai naskah dinas. Pilih jenisnya, klik, dan unduh.</p>
+        <div class="hero-stats">
+          <div>
+            <b id="totalTemplatesCount">0</b>
+            <span>template</span>
+          </div>
+          <div>
+            <b id="totalCategoriesCount">4</b>
+            <span>kategori</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="document-stack" aria-hidden="true">
+        <div class="paper-sheet"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="paper-sheet"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="paper-sheet"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="mainContent">
+    <section class="toolbar" aria-label="Pencarian dan filter template">
+      <div class="search-row">
+        <input
+          class="search-input"
+          id="searchInput"
+          type="search"
+          placeholder="Cari template… (tekan / untuk mencari)"
+          aria-label="Cari template surat"
+          autocomplete="off"
+        >
+        <div class="view-switcher" role="group" aria-label="Mode tampilan">
+          <button class="view-toggle-btn" type="button" id="gridViewBtn" aria-pressed="true">Kotak</button>
+          <button class="view-toggle-btn" type="button" id="listViewBtn" aria-pressed="false">Daftar</button>
+        </div>
+      </div>
+
+      <div class="category-chips" id="categoryChips" role="group" aria-label="Filter kategori"></div>
+    </section>
+
+    <div class="status-bar">
+      <p class="result-count" id="resultCount" aria-live="polite"></p>
+      <div class="sync-controls">
+        <span class="sync-status" id="syncStatusText" aria-live="polite"></span>
+        <button class="sync-refresh-btn" type="button" id="syncRefreshBtn" aria-label="Muat ulang daftar template dari Google Sheets">
+          Segarkan
+        </button>
+      </div>
+    </div>
+
+    <div id="templateOutput"></div>
+    <div class="pagination-bar" id="paginationBar" hidden></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      Template mengikuti ketentuan naskah dinas yang berlaku. Jika ada template yang tidak bisa dibuka atau perlu diperbarui, hubungi admin layanan ini.
+    </div>
+  </footer>
+
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+
+  <aside
+    class="detail-drawer"
+    id="detailDrawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="drawerTitle"
+    aria-hidden="true"
+  >
+    <button class="drawer-close-btn" id="drawerCloseBtn" type="button" aria-label="Tutup panel pratinjau">×</button>
+
+    <div class="preview-frame-box" id="previewBox">
+      <div class="preview-status" id="previewStatus">
+        <span class="spinner" id="previewSpinner" aria-hidden="true"></span>
+        <span id="previewStatusText">Memuat pratinjau dokumen…</span>
+      </div>
+      <iframe id="previewIframe" title="Pratinjau dokumen template" tabindex="-1" loading="lazy"></iframe>
+    </div>
+
+    <p class="preview-hint">
+      Pratinjau kosong atau meminta login? Pastikan akses file “Siapa saja yang memiliki link”, atau gunakan tombol Buka di Google Docs.
+    </p>
+
+    <h2 class="drawer-title" id="drawerTitle"></h2>
+    <p class="drawer-meta" id="drawerCategory"></p>
+    <p class="drawer-desc" id="drawerDescription"></p>
+
+    <div class="drawer-actions">
+      <a class="action-btn action-btn-primary" id="downloadLink" target="_blank" rel="noopener">Unduh template (.docx)</a>
+      <a class="action-btn" id="openDocsLink" target="_blank" rel="noopener">Buka di Google Docs</a>
+    </div>
+  </aside>
+
+  <div class="toast" id="toastNotification" role="status" aria-live="polite"></div>
+</body>
+</html>
