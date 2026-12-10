@@ -16,6 +16,7 @@
   --hero-ink: #eaf5f2;
   --warning-bg: #7a2e0e;
   --warning-ink: #ffffff;
+  --error-text: #991b1b;
 
   /* Category Palette (WCAG AA compliant accents) */
   --c0: #0b6b5f;
@@ -40,6 +41,7 @@
     --on-accent: #062521;
     --soft: #1b332f;
     --hero-bg: #0a2824;
+    --error-text: #fca5a5;
     --c0: #4fc3b0;
     --c1: #e0a44f;
     --c2: #8d99ff;
@@ -59,6 +61,7 @@
   --on-accent: #062521;
   --soft: #1b332f;
   --hero-bg: #0a2824;
+  --error-text: #fca5a5;
   --c0: #4fc3b0;
   --c1: #e0a44f;
   --c2: #8d99ff;
@@ -358,10 +361,62 @@ h1 {
   color: var(--on-accent);
 }
 
+/* Status & Sync Bar */
+.status-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+
 .result-count {
   font-size: 14px;
   color: var(--muted);
-  margin: 16px 0 0;
+  margin: 0;
+}
+
+.sync-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.sync-status {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.sync-status.is-error {
+  color: var(--error-text);
+  font-weight: 500;
+}
+
+.sync-refresh-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.sync-refresh-btn:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.sync-refresh-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
 }
 
 /* ==========================================================================

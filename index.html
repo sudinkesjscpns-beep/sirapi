@@ -21,7 +21,7 @@
   </noscript>
 
   <div class="offline-banner" id="offlineBanner" role="alert" hidden>
-    Koneksi internet terputus (Mode Offline). Anda tetap dapat mencari daftar template, namun pratinjau dan unduhan memerlukan koneksi internet.
+    Koneksi internet terputus (Mode Offline). Anda tetap dapat mencari daftar template tersimpan, namun pratinjau dan unduhan memerlukan koneksi internet.
   </div>
 
   <header class="hero">
@@ -75,7 +75,16 @@
       <div class="category-chips" id="categoryChips" role="group" aria-label="Filter kategori"></div>
     </section>
 
-    <p class="result-count" id="resultCount" aria-live="polite"></p>
+    <div class="status-bar">
+      <p class="result-count" id="resultCount" aria-live="polite"></p>
+      <div class="sync-controls">
+        <span class="sync-status" id="syncStatusText" aria-live="polite"></span>
+        <button class="sync-refresh-btn" type="button" id="syncRefreshBtn" aria-label="Muat ulang daftar template dari Google Sheets">
+          Segarkan
+        </button>
+      </div>
+    </div>
+
     <div id="templateOutput"></div>
     <div class="pagination-bar" id="paginationBar" hidden></div>
   </main>

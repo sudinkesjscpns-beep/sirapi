@@ -1,13 +1,13 @@
 /**
  * SIRAPI - Sistem Rujukan Administrasi Persuratan Instansi
- * Production-Ready Frontend Application
+ * Production-Ready Frontend Application (Google Sheets Sync + Local Cache)
  */
 
 (function () {
   "use strict";
 
   // ==========================================================================
-  // 1. CONFIGURATION & DATA SOURCE
+  // 1. CONFIGURATION & DEFAULT FALLBACK DATA SOURCE
   // ==========================================================================
   const CONFIG = {
     PAGE_SIZE: 20,
@@ -15,12 +15,13 @@
     MAX_FETCH_RETRIES: 2,
     LOADING_SKELETON_DELAY_MS: 300,
     PREVIEW_TIMEOUT_MS: 10000,
-    // Tempel link CSV hasil File > Bagikan > Publikasikan ke web. Kosongkan untuk memakai daftar bawaan.
-    GOOGLE_SHEET_CSV_URL: ""
+    CACHE_STORAGE_KEY: "sirapi_templates_cache_v1",
+    CACHE_TTL_MS: 15 * 60 * 1000, // 15 menit masa berlaku cache lokal
+    GOOGLE_SHEET_CSV_URL:
+      "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ1uC-WtVCWDvFQkNJ0evtTG8cAfBFdmuqyk4lWeZfUp0yyCkMbB5D3uoZV23wmydVuckiaxDVa83L6/pub?output=csv"
   };
 
-  // Ganti driveId dengan ID file Google Drive milik Sudinkes Jakarta Selatan.
-  // Jika file berupa .docx/.pdf yang diunggah ke Drive (bukan Google Docs), atur isUploadedFile: true.
+  // Daftar cadangan apabila Google Sheets belum dapat diakses & cache lokal masih kosong
   const DEFAULT_TEMPLATES = [
     { name: "Surat Biasa", category: "Surat Dinas", description: "Surat resmi umum ke pihak luar.", driveId: "14U4S2V6TMhVSdHAS7-JYbgzPiPtsT8hf", isUploadedFile: true, isEOffice: false },
     { name: "Surat Biasa", category: "Surat Dinas", description: "Format surat biasa untuk dikirim lewat e-Office.", driveId: "1M_XtYTNnv1Cn4j_BKC6SeLEafeyDj59w", isUploadedFile: true, isEOffice: true },
@@ -57,6 +58,7 @@
     activeCategory: "Semua",
     viewMode: "grid",
     visibleLimit: CONFIG.PAGE_SIZE,
+    isSyncing: false,
     lastFocusedTrigger: null,
     toastTimer: null,
     previewTimer: null
@@ -72,6 +74,8 @@
     listViewBtn: document.getElementById("listViewBtn"),
     categoryChips: document.getElementById("categoryChips"),
     resultCount: document.getElementById("resultCount"),
+    syncStatusText: document.getElementById("syncStatusText"),
+    syncRefreshBtn: document.getElementById("syncRefreshBtn"),
     templateOutput: document.getElementById("templateOutput"),
     paginationBar: document.getElementById("paginationBar"),
     drawerOverlay: document.getElementById("drawerOverlay"),
@@ -108,8 +112,24 @@
   }
 
   function extractDriveId(rawValue) {
-    const match = rawValue.match(/\/d\/([\w-]+)/) || rawValue.match(/[?&]id=([\w-]+)/);
-    return match ? match[1] : rawValue.replace(/[^\w-]/g, "");
+    const cleaned = String(rawValue || "").trim();
+    const match = cleaned.match(/\/d\/([\w-]+)/) || cleaned.match(/[?&]id=([\w-]+)/);
+    return match ? match[1] : cleaned.replace(/[^\w-]/g, "");
+  }
+
+  function formatSyncTime(timestampMs) {
+    try {
+      const date = new Date(timestampMs);
+      return date.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
+    } catch (_err) {
+      return "";
+    }
+  }
+
+  function setSyncStatus(message, isError) {
+    if (!dom.syncStatusText) return;
+    dom.syncStatusText.textContent = message;
+    dom.syncStatusText.classList.toggle("is-error", Boolean(isError));
   }
 
   function showToast(message) {
@@ -118,19 +138,90 @@
     clearTimeout(state.toastTimer);
     state.toastTimer = setTimeout(function () {
       dom.toastNotification.classList.remove("is-visible");
-    }, 2800);
+    }, 3000);
   }
 
   function updateConnectivityStatus() {
     const isOffline = !navigator.onLine;
     dom.offlineBanner.hidden = !isOffline;
     if (isOffline) {
-      showToast("Koneksi internet terputus. Anda berada dalam mode offline.");
+      showToast("Koneksi internet terputus. Menampilkan daftar tersimpan.");
     }
   }
 
   // ==========================================================================
-  // 4. UI RENDERING (4 FEEDBACK STATES & PAGINATION)
+  // 4. LOCAL CACHE STORAGE LAYER (NON-SENSITIVE CATALOG DATA ONLY)
+  // ==========================================================================
+  function readTemplatesFromCache() {
+    try {
+      const raw = window.localStorage.getItem(CONFIG.CACHE_STORAGE_KEY);
+      if (!raw) return null;
+
+      const parsed = JSON.parse(raw);
+      if (
+        !parsed ||
+        parsed.sourceUrl !== CONFIG.GOOGLE_SHEET_CSV_URL ||
+        !Array.isArray(parsed.templates) ||
+        parsed.templates.length === 0 ||
+        typeof parsed.timestamp !== "number"
+      ) {
+        return null;
+      }
+
+      const sanitizedTemplates = parsed.templates
+        .map(function (item) {
+          const driveId = extractDriveId(item.driveId);
+          const name = String(item.name || "").trim();
+          if (!name || !driveId) return null;
+
+          return {
+            name: name,
+            category: String(item.category || "Lainnya").trim(),
+            description: String(item.description || "").trim(),
+            driveId: driveId,
+            isUploadedFile: Boolean(item.isUploadedFile),
+            isEOffice: Boolean(item.isEOffice)
+          };
+        })
+        .filter(Boolean);
+
+      if (sanitizedTemplates.length === 0) return null;
+
+      return {
+        timestamp: parsed.timestamp,
+        isExpired: Date.now() - parsed.timestamp >= CONFIG.CACHE_TTL_MS,
+        templates: sanitizedTemplates
+      };
+    } catch (_err) {
+      return null;
+    }
+  }
+
+  function writeTemplatesToCache(templatesList) {
+    try {
+      const payload = {
+        timestamp: Date.now(),
+        sourceUrl: CONFIG.GOOGLE_SHEET_CSV_URL,
+        templates: templatesList.map(function (item) {
+          return {
+            name: item.name,
+            category: item.category,
+            description: item.description,
+            driveId: item.driveId,
+            isUploadedFile: Boolean(item.isUploadedFile),
+            isEOffice: Boolean(item.isEOffice)
+          };
+        })
+      };
+      window.localStorage.setItem(CONFIG.CACHE_STORAGE_KEY, JSON.stringify(payload));
+      return payload.timestamp;
+    } catch (_err) {
+      return Date.now();
+    }
+  }
+
+  // ==========================================================================
+  // 5. UI RENDERING (4 FEEDBACK STATES & PAGINATION)
   // ==========================================================================
   function renderLoadingSkeleton() {
     const skeletonCards = Array.from({ length: 6 }, function () {
@@ -258,7 +349,7 @@
   }
 
   // ==========================================================================
-  // 5. DETAIL DRAWER & PREVIEW HANDLER
+  // 6. DETAIL DRAWER & PREVIEW HANDLER
   // ==========================================================================
   function openDetailDrawer(templateIndex) {
     const item = state.templates[templateIndex];
@@ -291,7 +382,6 @@
       showToast("Mengunduh " + item.name + "…");
     };
 
-    // Reset & handle preview state with timeout fallback
     clearTimeout(state.previewTimer);
     dom.previewIframe.classList.remove("is-loaded");
     dom.previewSpinner.hidden = !navigator.onLine;
@@ -339,9 +429,11 @@
   }
 
   // ==========================================================================
-  // 6. EXTERNAL GOOGLE SHEETS CSV LOADER (WITH TIMEOUT & RETRY)
+  // 7. EXTERNAL GOOGLE SHEETS CSV LOADER (WITH CACHE, TIMEOUT & RETRY)
   // ==========================================================================
-  function parseCsvText(text) {
+  function parseCsvText(rawText) {
+    // Hapus UTF-8 BOM jika ada pada ekspor CSV Google Sheets
+    const text = String(rawText || "").replace(/^\uFEFF/, "");
     const rows = [];
     let currentRow = [];
     let currentCell = "";
@@ -390,7 +482,10 @@
     }, CONFIG.FETCH_TIMEOUT_MS);
 
     try {
-      const response = await fetch(url, controller ? { signal: controller.signal } : {});
+      const response = await fetch(url, {
+        cache: "no-cache",
+        signal: controller ? controller.signal : undefined
+      });
       clearTimeout(timeoutId);
       if (!response.ok) {
         throw new Error("HTTP " + response.status);
@@ -405,85 +500,135 @@
     }
   }
 
-  async function syncTemplatesFromSheet() {
-    if (!CONFIG.GOOGLE_SHEET_CSV_URL) return;
+  function parseTemplatesFromCsv(csvText) {
+    const rows = parseCsvText(csvText);
+    if (rows.length < 2) return [];
 
-    const skeletonTimer = setTimeout(renderLoadingSkeleton, CONFIG.LOADING_SKELETON_DELAY_MS);
+    const headers = rows.shift().map(function (h) {
+      return h.replace(/^\uFEFF/, "").trim().toLowerCase();
+    });
+
+    const getColumn = function (row, key) {
+      const colIdx = headers.indexOf(key);
+      return colIdx < 0 ? "" : (row[colIdx] || "").trim();
+    };
+
+    const parsedList = [];
+    const categoryOrder = [];
+
+    rows.forEach(function (row) {
+      const name = getColumn(row, "nama");
+      const driveId = extractDriveId(getColumn(row, "id"));
+      if (!name || !driveId || getColumn(row, "tampil").toLowerCase() === "tidak") {
+        return;
+      }
+
+      const category = getColumn(row, "kategori") || "Lainnya";
+      if (categoryOrder.indexOf(category) < 0) {
+        categoryOrder.push(category);
+      }
+
+      parsedList.push({
+        name: name,
+        category: category,
+        description: getColumn(row, "deskripsi"),
+        driveId: driveId,
+        isUploadedFile: getColumn(row, "tipe").toLowerCase() === "file",
+        isEOffice: getColumn(row, "eoffice").toLowerCase() === "ya"
+      });
+    });
+
+    if (parsedList.length === 0) return [];
+
+    return parsedList
+      .map(function (item, idx) {
+        item.originalOrder = idx;
+        return item;
+      })
+      .sort(function (a, b) {
+        return (
+          categoryOrder.indexOf(a.category) - categoryOrder.indexOf(b.category) ||
+          a.originalOrder - b.originalOrder
+        );
+      });
+  }
+
+  async function syncTemplatesFromSheet(options) {
+    const opts = options || {};
+    const forceRefresh = Boolean(opts.forceRefresh);
+    const hasExistingData = Boolean(opts.hasExistingData);
+
+    if (!CONFIG.GOOGLE_SHEET_CSV_URL || state.isSyncing) return;
+
+    if (!navigator.onLine) {
+      if (!hasExistingData) {
+        hydrateTemplates(DEFAULT_TEMPLATES);
+      }
+      setSyncStatus("Mode offline (menampilkan data tersimpan)", false);
+      return;
+    }
+
+    state.isSyncing = true;
+    if (dom.syncRefreshBtn) {
+      dom.syncRefreshBtn.disabled = true;
+      dom.syncRefreshBtn.textContent = "Menyinkronkan…";
+    }
+    setSyncStatus("Menyinkronkan Google Sheets…", false);
+
+    // Tampilkan skeleton jika belum ada data dan pemuatan memakan waktu > 300ms
+    const skeletonTimer = !hasExistingData
+      ? setTimeout(renderLoadingSkeleton, CONFIG.LOADING_SKELETON_DELAY_MS)
+      : null;
 
     try {
       const csvText = await fetchWithTimeoutAndRetry(
         CONFIG.GOOGLE_SHEET_CSV_URL,
         CONFIG.MAX_FETCH_RETRIES
       );
-      clearTimeout(skeletonTimer);
+      if (skeletonTimer) clearTimeout(skeletonTimer);
 
-      const rows = parseCsvText(csvText);
-      if (rows.length < 2) return;
+      const liveTemplates = parseTemplatesFromCsv(csvText);
+      if (liveTemplates.length === 0) {
+        throw new Error("CSV tidak memiliki baris template aktif.");
+      }
 
-      const headers = rows.shift().map(function (h) {
-        return h.trim().toLowerCase();
-      });
+      const savedTimestamp = writeTemplatesToCache(liveTemplates);
+      hydrateTemplates(liveTemplates, { preserveFilters: hasExistingData });
 
-      const getColumn = function (row, key) {
-        const colIdx = headers.indexOf(key);
-        return colIdx < 0 ? "" : (row[colIdx] || "").trim();
-      };
+      const timeLabel = formatSyncTime(savedTimestamp);
+      setSyncStatus(
+        timeLabel ? "Tersinkronisasi pukul " + timeLabel : "Tersinkronisasi dengan Google Sheets",
+        false
+      );
 
-      const parsedList = [];
-      const categoryOrder = [];
-
-      rows.forEach(function (row) {
-        const name = getColumn(row, "nama");
-        const driveId = extractDriveId(getColumn(row, "id"));
-        if (!name || !driveId || getColumn(row, "tampil").toLowerCase() === "tidak") {
-          return;
-        }
-
-        const category = getColumn(row, "kategori") || "Lainnya";
-        if (categoryOrder.indexOf(category) < 0) {
-          categoryOrder.push(category);
-        }
-
-        parsedList.push({
-          name: name,
-          category: category,
-          description: getColumn(row, "deskripsi"),
-          driveId: driveId,
-          isUploadedFile: getColumn(row, "tipe").toLowerCase() === "file",
-          isEOffice: getColumn(row, "eoffice").toLowerCase() === "ya"
-        });
-      });
-
-      if (parsedList.length === 0) return;
-
-      const sortedList = parsedList
-        .map(function (item, idx) {
-          item.originalOrder = idx;
-          return item;
-        })
-        .sort(function (a, b) {
-          return (
-            categoryOrder.indexOf(a.category) - categoryOrder.indexOf(b.category) ||
-            a.originalOrder - b.originalOrder
-          );
-        })
-        .map(function (item, idx) {
-          item.index = idx;
-          return item;
-        });
-
-      hydrateTemplates(sortedList);
+      if (forceRefresh) {
+        showToast("Daftar template berhasil diperbarui dari Google Sheets.");
+      }
     } catch (_error) {
-      clearTimeout(skeletonTimer);
-      renderTemplates();
-      showToast("Daftar terbaru tidak dapat dimuat. Menampilkan daftar bawaan.");
+      if (skeletonTimer) clearTimeout(skeletonTimer);
+
+      if (!hasExistingData) {
+        hydrateTemplates(DEFAULT_TEMPLATES);
+      }
+
+      setSyncStatus("Gagal menyinkronkan Google Sheets (menggunakan cadangan)", true);
+      showToast("Gagal memuat Google Sheets. Menampilkan daftar cadangan.");
+    } finally {
+      state.isSyncing = false;
+      if (dom.syncRefreshBtn) {
+        dom.syncRefreshBtn.disabled = false;
+        dom.syncRefreshBtn.textContent = "Segarkan";
+      }
     }
   }
 
   // ==========================================================================
-  // 7. INITIALIZATION & EVENT LISTENERS
+  // 8. INITIALIZATION & EVENT LISTENERS
   // ==========================================================================
-  function hydrateTemplates(rawList) {
+  function hydrateTemplates(rawList, options) {
+    const opts = options || {};
+    const preserveFilters = Boolean(opts.preserveFilters);
+
     const derivedCategories = ["Semua"];
     state.templates = rawList.map(function (item, idx) {
       if (derivedCategories.indexOf(item.category) < 0) {
@@ -493,8 +638,10 @@
     });
 
     state.categories = derivedCategories;
-    state.activeCategory = "Semua";
-    state.visibleLimit = CONFIG.PAGE_SIZE;
+    if (!preserveFilters || derivedCategories.indexOf(state.activeCategory) < 0) {
+      state.activeCategory = "Semua";
+      state.visibleLimit = CONFIG.PAGE_SIZE;
+    }
 
     dom.totalTemplatesCount.textContent = state.templates.length;
     dom.totalCategoriesCount.textContent = derivedCategories.length - 1;
@@ -507,8 +654,15 @@
     window.addEventListener("online", function () {
       updateConnectivityStatus();
       showToast("Koneksi internet kembali tersambung.");
+      syncTemplatesFromSheet({ forceRefresh: false, hasExistingData: state.templates.length > 0 });
     });
     window.addEventListener("offline", updateConnectivityStatus);
+
+    if (dom.syncRefreshBtn) {
+      dom.syncRefreshBtn.addEventListener("click", function () {
+        syncTemplatesFromSheet({ forceRefresh: true, hasExistingData: state.templates.length > 0 });
+      });
+    }
 
     dom.templateOutput.addEventListener("click", function (event) {
       const openBtn = event.target.closest(".template-open-btn");
@@ -606,9 +760,29 @@
     });
   }
 
-  // Boot application
-  updateConnectivityStatus();
-  hydrateTemplates(DEFAULT_TEMPLATES);
-  bindEvents();
-  syncTemplatesFromSheet();
+  function bootstrapApplication() {
+    updateConnectivityStatus();
+    bindEvents();
+
+    const cachedEntry = readTemplatesFromCache();
+    if (cachedEntry) {
+      // Tampilkan data cache secara instan (LCP optimal, 0ms)
+      hydrateTemplates(cachedEntry.templates);
+      const cachedTimeLabel = formatSyncTime(cachedEntry.timestamp);
+      setSyncStatus(
+        cachedTimeLabel ? "Data tersimpan pukul " + cachedTimeLabel : "Menggunakan cache lokal",
+        false
+      );
+
+      // Jika usia cache >= 15 menit, lakukan sinkronisasi ulang di latar belakang
+      if (cachedEntry.isExpired) {
+        syncTemplatesFromSheet({ forceRefresh: false, hasExistingData: true });
+      }
+    } else {
+      // Belum ada cache: tarik langsung dari Google Sheets (dengan skeleton > 300ms & fallback)
+      syncTemplatesFromSheet({ forceRefresh: false, hasExistingData: false });
+    }
+  }
+
+  bootstrapApplication();
 })();
